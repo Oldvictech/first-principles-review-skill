@@ -56,6 +56,25 @@ Once installed, it triggers whenever you ask Claude to review, critique, assess,
 
 You can also ask for quick inline annotations instead of the full report when you want a fast pass.
 
+## Example
+
+**Artifact under review** — an excerpt from a product memo:
+
+> We should launch a freemium tier. All our main competitors have one, and it's the proven way to drive top-of-funnel growth.
+
+**The skill's review (condensed):**
+
+**Executive Summary** — The proposal rests on two inherited assumptions: that competitors having freemium makes it right, and that freemium reliably drives growth. Neither is tested against the one thing that decides whether it works here — the unit economics of a free user. Recommend pricing the decision from conversion math before committing, not from what the category does.
+
+**First-Principles Analysis**
+- *"All our main competitors have one"* — `[inherited]` Reasoning by analogy, not a justification. A competitor's choice is evidence about *their* situation, not ours; copying it imports their constraints, not their results.
+- *"the proven way to drive top-of-funnel growth"* — `[inherited]` Freemium drives growth only when the expected value of a free user (conversion rate × lifetime value) exceeds the marginal cost of serving them. That inequality is the fundamental; "proven in general" doesn't establish it for this product, cost structure, and audience.
+- *Whether free cannibalizes paid* — `[unexamined]` The memo assumes free users are net-new. If a meaningful share would otherwise have paid, freemium converts revenue into cost.
+
+**Proposed Redesign (Recommendation)** — Justify the launch from numbers, not the category: proceed only if `expected conversion value per free user > fully-loaded cost to serve one`, and if cannibalization from would-be payers stays below a pre-set threshold (e.g. < 15%). If either fails, growth has to come from something with a real economic basis — distribution, a wedge feature, pricing — not from copying competitors.
+
+**Next step** — Estimate both numbers from a 60–90 day limited free cohort before any full launch; that single test settles it.
+
 ## Customizing
 
 Edit `first-principles-review/SKILL.md`, then rebuild the `.skill`. Common tweaks: adjust the report density, change the default thresholds in the redesign guidance, or add a domain to `first-principles-review/references/first-principles-by-domain.md`.
